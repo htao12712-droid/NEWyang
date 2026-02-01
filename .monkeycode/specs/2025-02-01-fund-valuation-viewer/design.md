@@ -5,7 +5,7 @@ Updated: 2026-02-01
 
 ## Description
 
-"猪猪养鸡"是一个Web端基金实时估值查询应用。用户可以输入基金代码,系统通过第三方API获取基金的实时估值信息,并在页面上展示估算净值、涨跌幅等关键指标。系统支持自动刷新、本地缓存等功能,提供良好的用户体验。
+"猪猪养鸡"是一个Web端基金实时估值查询应用。用户可以输入基金代码,系统通过第三方API获取基金的实时估值信息,并在页面上展示估算净值、涨跌幅等关键指标。系统支持自动刷新、本地缓存、持仓管理等功能,提供良好的用户体验。
 
 ## Architecture
 
@@ -64,6 +64,15 @@ graph LR
   - `history: FundInfo[]`: 历史记录数组
   - `onSelect(code: string)`: 选择历史记录事件
 
+#### Portfolio组件
+- 职责: 管理用户的持仓记录
+- 接口:
+  - `portfolio: PortfolioItem[]`: 持仓数组
+  - `fundDataMap: Map<string, FundData>`: 基金数据映射
+  - `onAdd: (code: string, amount: number) => void`: 添加持仓
+  - `onRemove: (code: string) => void`: 删除持仓
+- 视觉要素: 基金代码、基金名称、买入金额、当前净值、盈亏金额
+
 ### API Service
 
 #### Fund估值API
@@ -100,9 +109,20 @@ interface FundData {
   dayChange?: string
 }
 
+interface PortfolioItem {
+  code: string
+  name: string
+  buyAmount: number
+  buyNetValue?: number
+  currentNetValue?: string
+  profit?: number
+}
+
 interface AppState {
   currentFund: FundData | null
   history: FundInfo[]
+  portfolio: PortfolioItem[]
+  fundDataMap: Record<string, FundData>
   loading: boolean
   error: string | null
 }

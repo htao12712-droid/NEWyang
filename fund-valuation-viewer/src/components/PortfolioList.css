@@ -1,0 +1,161 @@
+.portfolio-list {
+  max-width: 500px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.portfolio-list h3 {
+  font-size: 14px;
+  color: white;
+  margin-bottom: 12px;
+  opacity: 0.85;
+  padding: 0 8px;
+  font-weight: 500;
+}
+
+.portfolio-summary {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.summary-value {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.summary-value.assets {
+  color: #333;
+}
+
+.summary-value.positive {
+  color: #ef5350;
+}
+
+.summary-value.negative {
+  color: #4CAF50;
+}
+
+.portfolio-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.portfolio-item.clickable {
+  cursor: pointer;
+}
+
+.portfolio-item.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.portfolio-item {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.item-code {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+.remove-button {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 20px;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.remove-button:hover {
+  color: #f44336;
+  background-color: rgba(244, 67, 54, 0.1);
+  border-radius: 4px;
+}
+
+.item-name {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-label {
+  font-size: 13px;
+  color: #999;
+}
+
+.detail-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.profit-row {
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.profit-value {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.profit-value.positive {
+  color: #ef5350;
+}
+
+.profit-value.negative {
+  color: #4CAF50;
+}
