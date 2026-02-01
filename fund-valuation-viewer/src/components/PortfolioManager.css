@@ -1,5 +1,4 @@
 .portfolio-manager {
-  max-width: 480px;
   width: 100%;
 }
 
@@ -7,84 +6,97 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   padding: 0 4px;
 }
 
 .manager-header h3 {
-  font-size: 14px;
-  color: white;
+  font-size: clamp(13px, 3vw, 15px);
+  color: var(--text-secondary);
   margin: 0;
-  opacity: 0.9;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
 }
 
 .add-portfolio-button {
-  padding: 7px 14px;
-  font-size: 13px;
-  background: white;
-  color: #667eea;
-  border: none;
+  padding: clamp(8px, 2vw, 10px) clamp(14px, 3.5vw, 18px);
+  font-size: clamp(12px, 3vw, 14px);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+  color: #c084fc;
+  border: 1px solid var(--border);
   border-radius: 20px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
 }
 
 .add-portfolio-button::before {
   content: '+';
-  font-size: 16px;
-  font-weight: 700;
+  font-size: clamp(16px, 4vw, 20px);
+  font-weight: 800;
   line-height: 1;
-  color: #667eea;
+  color: #c084fc;
+  text-shadow: 0 0 10px rgba(192, 132, 252, 0.6);
 }
 
 .add-portfolio-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
 }
 
 .empty-state {
-  background: rgba(255, 255, 255, 0.95);
-  padding: 32px 20px;
-  border-radius: 12px;
+  background: var(--bg-card);
+  padding: clamp(32px, 8vw, 48px) 20px;
+  border-radius: 24px;
   text-align: center;
-  color: #999;
-  font-size: 14px;
+  color: var(--text-secondary);
+  font-size: clamp(13px, 3vw, 15px);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card);
 }
 
 .portfolio-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
 }
 
 .portfolio-item {
-  background: rgba(255, 255, 255, 0.98);
-  border-radius: 12px;
-  padding: 14px 16px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: clamp(16px, 4vw, 20px) clamp(16px, 4vw, 24px);
+  backdrop-filter: blur(20px);
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 2px solid transparent;
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: var(--shadow-card);
 }
 
 .portfolio-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px) scale(1.02);
+  background: rgba(15, 23, 42, 0.95);
+  border-color: rgba(124, 58, 237, 0.5);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5),
+              0 0 30px rgba(124, 58, 237, 0.3);
 }
 
 .portfolio-item.active {
-  border-color: #667eea;
-  background: white;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+  border-color: rgba(124, 58, 237, 0.8);
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.3);
 }
 
 .portfolio-info {
@@ -92,67 +104,74 @@
 }
 
 .portfolio-name {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: 6px;
-  letter-spacing: -0.3px;
+  font-size: clamp(14px, 3.5vw, 17px);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
 }
 
 .portfolio-stats {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 13px;
+  gap: clamp(12px, 3vw, 16px);
+  font-size: clamp(13px, 3.25vw, 15px);
 }
 
 .stat-label {
-  color: #888;
-  font-weight: 400;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .stat-value {
-  font-weight: 600;
-  color: #1a1a1a;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
 }
 
 .profit-badge {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 12px;
+  font-size: clamp(11px, 2.75vw, 13px);
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: -0.2px;
 }
 
 .profit-badge.positive {
-  background-color: #fff3f0;
-  color: #ef5350;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
 }
 
 .profit-badge.negative {
-  background-color: #f0f9f4;
-  color: #4CAF50;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
 }
 
 .delete-portfolio-button {
   background: none;
   border: none;
-  color: #bbb;
-  font-size: 18px;
+  color: var(--text-muted);
+  font-size: clamp(20px, 5vw, 28px);
   cursor: pointer;
-  width: 24px;
-  height: 24px;
+  width: clamp(24px, 6vw, 32px);
+  height: clamp(24px, 6vw, 32px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   line-height: 1;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
 }
 
 .delete-portfolio-button:hover {
-  color: #ef5350;
-  background-color: rgba(239, 83, 80, 0.08);
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.15);
   border-radius: 50%;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
 }
 
 .dialog-overlay {
@@ -161,13 +180,14 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  animation: fadeIn 0.2s ease-out;
-  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease-out;
+  padding: 20px;
 }
 
 @keyframes fadeIn {
@@ -180,21 +200,24 @@
 }
 
 .add-dialog {
-  background: white;
-  border-radius: 16px;
-  width: 90%;
+  background: rgba(15, 23, 42, 0.98);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  width: 100%;
   max-width: 400px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6),
+              0 0 40px rgba(124, 58, 237, 0.2);
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
 }
 
 @keyframes slideUp {
   from {
-    transform: translateY(20px);
+    transform: translateY(30px) scale(0.95);
     opacity: 0;
   }
   to {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
@@ -203,296 +226,23 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid #f0f0f0;
+  padding: clamp(20px, 5vw, 28px);
+  border-bottom: 1px solid var(--border);
 }
 
 .dialog-header h2 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #1a1a1a;
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
 }
 
 .close-button {
   background: none;
   border: none;
-  font-size: 24px;
-  color: #999;
-  cursor: pointer;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  line-height: 1;
-  transition: color 0.2s;
-}
-
-.close-button:hover {
-  color: #666;
-}
-
-.add-dialog form {
-  padding: 24px;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #333;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 15px;
-  border: 2px solid #e8e8e8;
-  border-radius: 10px;
-  outline: none;
-  transition: all 0.2s;
-}
-
-.form-group input:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-}
-
-.dialog-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-}
-
-.cancel-button,
-.confirm-button {
-  padding: 10px 20px;
-  font-size: 14px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-weight: 500;
-}
-
-.cancel-button {
-  background-color: #f5f5f5;
-  color: #666;
-  border: none;
-}
-
-.cancel-button:hover {
-  background-color: #e8e8e8;
-}
-
-.confirm-button {
-  background-color: #667eea;
-  color: white;
-  border: none;
-}
-
-.confirm-button:hover {
-  background-color: #5a6fd8;
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-}
-
-
-.manager-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  padding: 0 8px;
-}
-
-.manager-header h3 {
-  font-size: 14px;
-  color: white;
-  margin: 0;
-  opacity: 0.85;
-  font-weight: 500;
-}
-
-.add-portfolio-button {
-  padding: 6px 14px;
-  font-size: 13px;
-  background: white;
-  color: #667eea;
-  border: none;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.add-portfolio-button::before {
-  content: '+';
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.add-portfolio-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
-}
-
-.empty-state {
-  background: white;
-  padding: 40px 20px;
-  border-radius: 8px;
-  text-align: center;
-  color: #999;
-}
-
-.portfolio-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.portfolio-item {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 10px;
-  padding: 14px 16px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-  cursor: pointer;
-  transition: all 0.2s;
-  border: 2px solid transparent;
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.portfolio-item:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
-}
-
-.portfolio-item.active {
-  border-color: #667eea;
-  background: white;
-}
-
-.portfolio-info {
-  flex: 1;
-}
-
-.portfolio-name {
-  font-size: 15px;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 6px;
-}
-
-.portfolio-stats {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-}
-
-.stat-label {
-  color: #888;
-  font-weight: 400;
-}
-
-.stat-value {
-  font-weight: 600;
-  color: #333;
-}
-
-.profit-badge {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 12px;
-}
-
-.profit-badge.positive {
-  background-color: #fff3f0;
-  color: #ef5350;
-}
-
-.profit-badge.negative {
-  background-color: #f0f9f4;
-  color: #4CAF50;
-}
-
-.delete-portfolio-button {
-  background: none;
-  border: none;
-  color: #bbb;
-  font-size: 18px;
-  cursor: pointer;
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  line-height: 1;
-  transition: color 0.2s, background-color 0.2s;
-}
-
-.delete-portfolio-button:hover {
-  color: #ef5350;
-  background-color: rgba(239, 83, 80, 0.1);
-  border-radius: 50%;
-}
-
-.dialog-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.add-dialog {
-  background: white;
-  border-radius: 12px;
-  width: 90%;
-  max-width: 400px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  animation: slideUp 0.3s ease-out;
-}
-
-.dialog-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.dialog-header h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  color: #333;
-}
-
-.close-button {
-  background: none;
-  border: none;
-  font-size: 28px;
-  color: #999;
+  font-size: clamp(24px, 6vw, 32px);
+  color: var(--text-muted);
   cursor: pointer;
   width: 32px;
   height: 32px;
@@ -501,41 +251,56 @@
   justify-content: center;
   padding: 0;
   line-height: 1;
-  transition: color 0.2s;
+  transition: all 0.3s ease;
 }
 
 .close-button:hover {
-  color: #666;
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.15);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
 }
 
 .add-dialog form {
-  padding: 24px;
+  padding: clamp(20px, 5vw, 32px);
 }
 
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: clamp(16px, 4vw, 24px);
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #666;
+  margin-bottom: 10px;
+  font-size: clamp(13px, 3.25vw, 15px);
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
 }
 
 .form-group input {
   width: 100%;
-  padding: 12px 16px;
-  font-size: 16px;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
+  padding: clamp(12px, 3vw, 16px) clamp(14px, 3.5vw, 18px);
+  font-size: clamp(14px, 3.5vw, 17px);
+  background: var(--bg-input);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  color: var(--text-primary);
   outline: none;
-  transition: border-color 0.2s;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
 }
 
 .form-group input:focus {
-  border-color: #4CAF50;
+  border-color: rgba(124, 58, 237, 0.8);
+  background: rgba(10, 14, 39, 0.9);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2),
+              0 0 30px rgba(124, 58, 237, 0.3);
 }
 
 .dialog-actions {
@@ -546,49 +311,40 @@
 
 .cancel-button,
 .confirm-button {
-  padding: 10px 24px;
-  font-size: 15px;
-  border-radius: 6px;
+  padding: clamp(10px, 2.5vw, 14px) clamp(18px, 4.5vw, 26px);
+  font-size: clamp(13px, 3.25vw, 15px);
+  border-radius: 16px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 .cancel-button {
-  background-color: #f5f5f5;
-  color: #666;
-  border: none;
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
 }
 
 .cancel-button:hover {
-  background-color: #e0e0e0;
+  background: rgba(10, 14, 39, 0.9);
+  border-color: rgba(124, 58, 237, 0.4);
 }
 
 .confirm-button {
-  background-color: #4CAF50;
+  background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 100%);
   color: white;
   border: none;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
 }
 
 .confirm-button:hover {
-  background-color: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6);
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
+@media (min-width: 480px) {
+  .dialog-overlay {
+    padding: 0;
   }
 }

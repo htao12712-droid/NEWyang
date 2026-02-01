@@ -1,29 +1,32 @@
 .fund-display {
-  max-width: 480px;
   width: 100%;
-  padding: 20px 24px;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  padding: clamp(16px, 4vw, 24px) clamp(20px, 5vw, 32px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card),
+              0 0 40px rgba(0, 0, 0, 0.3);
 }
 
 .fund-display.loading,
 .fund-display.error,
 .fund-display.empty {
   text-align: center;
-  padding: 40px 24px;
-  color: #888;
-  font-size: 14px;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-size: clamp(13px, 3vw, 15px);
 }
 
 .spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #667eea;
+  width: clamp(40px, 10vw, 50px);
+  height: clamp(40px, 10vw, 50px);
+  border: 4px solid rgba(124, 58, 237, 0.1);
+  border-top: 4px solid #c084fc;
   border-radius: 50%;
   animation: spin 1s linear infinite;
-  margin: 0 auto 16px;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
 }
 
 @keyframes spin {
@@ -32,95 +35,111 @@
 }
 
 .fund-display.error {
-  color: #ef5350;
-  font-weight: 500;
+  color: var(--danger);
+  font-weight: 600;
+  text-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
 }
 
 .fund-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #f5f5f5;
+  margin-bottom: clamp(20px, 5vw, 32px);
+  padding-bottom: clamp(16px, 4vw, 24px);
+  border-bottom: 1px solid var(--border);
 }
 
 .fund-name {
   margin: 0;
-  font-size: 20px;
-  color: #1a1a1a;
-  font-weight: 600;
-  letter-spacing: -0.3px;
+  font-size: clamp(18px, 4.5vw, 24px);
+  color: var(--text-primary);
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
 .fund-code {
-  font-size: 13px;
-  color: #999;
-  background: #f8f9fa;
-  padding: 4px 10px;
+  font-size: clamp(12px, 3vw, 14px);
+  color: #c084fc;
+  background: rgba(124, 58, 237, 0.15);
+  padding: 6px 14px;
   border-radius: 20px;
-  font-weight: 500;
+  font-weight: 700;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
 }
 
 .fund-value {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: clamp(16px, 4vw, 28px);
 }
 
 .value-label {
-  font-size: 13px;
-  color: #888;
-  margin-bottom: 10px;
-  font-weight: 500;
+  font-size: clamp(12px, 3vw, 14px);
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .value-number {
-  font-size: 42px;
-  font-weight: 700;
-  color: #1a1a1a;
-  letter-spacing: -1px;
+  font-size: clamp(36px, 9vw, 56px);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 40px rgba(124, 58, 237, 0.4);
 }
 
 .fund-change {
   text-align: center;
-  padding: 18px;
-  border-radius: 12px;
-  margin-bottom: 16px;
+  padding: clamp(16px, 4vw, 28px);
+  border-radius: 20px;
+  margin-bottom: clamp(16px, 4vw, 24px);
+  backdrop-filter: blur(10px);
 }
 
 .fund-change.positive {
-  background-color: rgba(239, 83, 80, 0.06);
-  color: #ef5350;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
 }
 
 .fund-change.negative {
-  background-color: rgba(76, 175, 80, 0.06);
-  color: #4CAF50;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
 }
 
 .change-label {
-  font-size: 13px;
-  margin-bottom: 8px;
-  opacity: 0.8;
-  font-weight: 500;
+  font-size: clamp(12px, 3vw, 14px);
+  margin-bottom: 10px;
+  opacity: 0.9;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .change-value {
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: 900;
+  letter-spacing: -2px;
 }
 
 .fund-footer {
   text-align: center;
-  border-top: 1px solid #f5f5f5;
-  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: clamp(16px, 4vw, 24px);
 }
 
 .update-time,
 .trade-date {
-  font-size: 12px;
-  color: #999;
+  font-size: clamp(11px, 2.5vw, 12px);
+  color: var(--text-muted);
   display: block;
   margin: 4px 0;
+  letter-spacing: 0.3px;
 }
